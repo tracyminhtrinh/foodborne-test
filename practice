@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodborne & Waterborne Diseases Practice Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div id="root"></div>
+    
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <script type="text/babel">
+        const { useState } = React;
+
+        const questions = [
+            {
+                q: "Which of the following describes the fecal-oral route of transmission?",
+                options: [
+                    "Pathogens spread from fecal matter to another person's mouth",
+                    "Pathogens spread through respiratory droplets",
+                    "Pathogens spread through direct skin contact",
+                    "Pathogens spread through contaminated needles"
+                ],
+                correct: 0
+            },
+            {
+                q: "Which statement about exotoxins is correct?",
+                options: [
+                    "They are found in the outer membrane of gram-negative bacteria",
+                    "They are metabolic byproducts of live bacteria",
+                    "They are only produced by gram-negative bacteria",
+                    "They cannot be neutralized by antitoxins"
+                ],
+                correct: 1
+            },
+            {
+                q: "What is the primary reservoir for Staphylococcus aureus?",
+                options: [
+                    "Contaminated water",
+                    "Cattle",
+                    "Reptiles and amphibians",
+                    "Human skin"
+                ],
+                correct: 3
+            },
+            {
+                q: "Which of the following best describes competitive exclusion in the gastrointestinal tract?",
+                options: [
+                    "A chemical defense mechanism involving stomach acid",
+                    "Normal microbiota preventing pathogen colonization",
+                    "Physical barriers preventing pathogen entry",
+                    "Antibody production against pathogens"
+                ],
+                correct: 1
+            },
+            {
+                q: "Which characteristic distinguishes bacterial intoxication from bacterial infection?",
+                options: [
+                    "Intoxication has a longer incubation period than infection",
+                    "Intoxication is caused by gram-negative bacteria only",
+                    "Intoxication symptoms appear more quickly than infection symptoms",
+                    "Intoxication always causes fever while infection does not"
+                ],
+                correct: 2
+            },
+            {
+                q: "Which of the following pathogens is an obligate anaerobe?",
+                options: [
+                    "Staphylococcus aureus",
+                    "Salmonella enterica",
+                    "Escherichia coli",
+                    "Clostridium botulinum"
+                ],
+                correct: 3
+            },
+            {
+                q: "What is the virulence factor of Staphylococcus aureus that causes food intoxication?",
+                options: [
+                    "Heat-stable enterotoxin",
+                    "Shiga toxin",
+                    "Heat-labile neurotoxin",
+                    "Endotoxin"
+                ],
+                correct: 0
+            },
+            {
+                q: "Which disease is correctly paired with its symptom presentation?",
+                options: [
+                    "Staphylococcal food intoxication - no fever despite being caused by exotoxin",
+                    "Botulism - spastic paralysis",
+                    "Salmonellosis - rose spots on trunk",
+                    "Clostridium difficile - typically no diarrhea"
+                ],
+                correct: 0
+            },
+            {
+                q: "What does the 'drumstick appearance' refer to in the diagnosis of botulism?",
+                options: [
+                    "The shape of the neurotoxin molecules",
+                    "Bacteria with endospores at the end of the cell",
+                    "The appearance of muscle tissue during paralysis",
+                    "The shape of contaminated canned goods"
+                ],
+                correct: 1
+            },
+            {
+                q: "Why does Staphylococcal food intoxication cause fever despite being an exotoxin-mediated disease?",
+                options: [
+                    "The bacteria invade the bloodstream",
+                    "It is actually caused by an endotoxin",
+                    "The heat-stable enterotoxin is a Type I Exotoxin (Superantigen)",
+                    "The toxin directly damages the hypothalamus"
+                ],
+                correct: 2
+            },
+            {
+                q: "Which statement about Clostridium difficile is accurate?",
+                options: [
+                    "It is primarily transmitted through respiratory droplets",
+                    "It commonly occurs after extended antibiotic use",
+                    "It is a gram-negative bacterium",
+                    "It produces heat-labile toxins"
+                ],
+                correct: 1
+            },
+            {
+                q: "Which of the following correctly describes infant botulism?",
+                options: [
+                    "It results from consuming preformed neurotoxin in honey",
+                    "It develops when infants ingest Clostridium botulinum spores",
+                    "It is also known as 'floppy baby syndrome'",
+                    "Both B and C"
+                ],
+                correct: 3
+            },
+            {
+                q: "What is the primary difference between Salmonellosis and Typhoid Fever in general?",
+                options: [
+                    "They are caused by different bacterial genera",
+                    "Salmonellosis has a much shorter incubation period than Typhoid Fever",
+                    "Only Typhoid Fever can cause bacteremia",
+                    "Salmonellosis is only found in developed countries"
+                ],
+                correct: 1
+            },
+            {
+                q: "Which characteristic is shared by both Salmonella enterica serovar Typhimurium and Salmonella enterica serovar Typhi?",
+                options: [
+                    "Both cause rose spots on the trunk",
+                    "Both can invade phagocytes and cause bacteremia",
+                    "Both have humans as the primary reservoir",
+                    "Both have the same incubation period"
+                ],
+                correct: 1
+            },
+            {
+                q: "Which of the following is a zoonotic disease?",
+                options: [
+                    "Typhoid Fever",
+                    "Staphylococcal food intoxication",
+                    "Salmonellosis",
+                    "Clostridium difficile associated diarrhea"
+                ],
+                correct: 2
+            },
+            {
+                q: "What was Typhoid Mary's significance in disease transmission?",
+                options: [
+                    "She was the first person to die from Typhoid Fever",
+                    "She was an asymptomatic chronic carrier who spread the disease",
+                    "She discovered the causative agent of Typhoid Fever",
+                    "She developed the first vaccine for Typhoid Fever"
+                ],
+                correct: 1
+            },
+            {
+                q: "Which of the following pathogens produces Shiga toxin?",
+                options: [
+                    "Staphylococcus aureus",
+                    "Clostridium botulinum",
+                    "Shigella dysenteriae",
+                    "Salmonella Typhi"
+                ],
+                correct: 2
+            },
+            {
+                q: "How does Enterohemorrhagic E. coli (EHEC) O157:H7 acquire the ability to produce Shiga toxin?",
+                options: [
+                    "Through natural mutation",
+                    "Through horizontal gene transfer from Shigella via conjugation",
+                    "It naturally produces this toxin",
+                    "Through contamination with Shigella during food preparation"
+                ],
+                correct: 1
+            },
+            {
+                q: "Which of the following diseases causes bloody diarrhea?",
+                options: [
+                    "Shigellosis causes bloody diarrhea",
+                    "Typhoid Fever in severe cases causes bloody diarrhea",
+                    "Both A and B",
+                    "Neither A nor B"
+                ],
+                correct: 2
+            },
+            {
+                q: "What is the primary reservoir for Enterohemorrhagic E. coli (EHEC)?",
+                options: [
+                    "Human intestinal tract",
+                    "Contaminated water",
+                    "Poultry",
+                    "Cattle"
+                ],
+                correct: 3
+            },
+            {
+                q: "Which of the following is true about coliform bacteria?",
+                options: [
+                    "They are always pathogenic",
+                    "They are used as indicators of fecal contamination in water",
+                    "They only include E. coli species",
+                    "They are all obligate anaerobes"
+                ],
+                correct: 1
+            },
+            {
+                q: "What is the main difference between ETEC and EHEC?",
+                options: [
+                    "ETEC causes traveler's diarrhea while EHEC causes hemorrhagic colitis",
+                    "ETEC is gram-positive while EHEC is gram-negative",
+                    "ETEC produces endotoxins while EHEC produces exotoxins",
+                    "ETEC is found in cattle while EHEC is found in water"
+                ],
+                correct: 0
+            },
+            {
+                q: "Which statement about Clostridium difficile associated diarrhea is accurate?",
+                options: [
+                    "It is primarily a community-acquired infection",
+                    "Extended antibiotic use reduces competitive exclusion, allowing C. difficile proliferation",
+                    "It is caused by gram-negative bacteria",
+                    "It typically does not cause serious complications"
+                ],
+                correct: 1
+            },
+            {
+                q: "What type of paralysis does botulism cause?",
+                options: [
+                    "Spastic paralysis",
+                    "Flaccid paralysis",
+                    "Partial paralysis",
+                    "Progressive paralysis"
+                ],
+                correct: 1
+            },
+            {
+                q: "Which disease is correctly matched with its causative agent?",
+                options: [
+                    "Botulism - Clostridium botulinum",
+                    "Hemorrhagic colitis - ETEC",
+                    "Typhoid Fever - Salmonella Typhimurium",
+                    "Shigellosis - E. coli O157:H7"
+                ],
+                correct: 0
+            },
+            {
+                q: "What is the most appropriate treatment for severe botulism?",
+                options: [
+                    "Antibiotics only",
+                    "Oral rehydration only",
+                    "Respiratory assistance and antitoxins",
+                    "Anti-inflammatory medications"
+                ],
+                correct: 2
+            },
+            {
+                q: "Which of the following predisposing factors increases the risk of foodborne disease?",
+                options: [
+                    "Proper refrigeration of foods",
+                    "Temperature abuse (leaving food at room temperature)",
+                    "Thorough cooking of meats",
+                    "Washing hands before food preparation"
+                ],
+                correct: 1
+            },
+            {
+                q: "What diagnostic method uses DNA amplification to detect specific toxin genes?",
+                options: [
+                    "Serology",
+                    "Culture on selective media",
+                    "PCR (Polymerase Chain Reaction)",
+                    "Direct microscopic observation"
+                ],
+                correct: 2
+            },
+            {
+                q: "Which toxin characteristic is correctly matched?",
+                options: [
+                    "Exotoxins - high LD50 value",
+                    "Exotoxins - protein composition",
+                    "Endotoxins - heat-labile",
+                    "Endotoxins - can be neutralized by antitoxins"
+                ],
+                correct: 1
+            },
+            {
+                q: "Which of the following statements about Hospital-Associated Infections (HAIs) is correct?",
+                options: [
+                    "Staphylococcus aureus causes approximately 12% of HAIs",
+                    "Clostridium difficile causes approximately 12% of gastrointestinal HAIs",
+                    "Most HAIs are respiratory infections",
+                    "HAIs are primarily caused by viruses"
+                ],
+                correct: 1
+            },
+            {
+                q: "What is the recommended prevention method for botulism in canned foods?",
+                options: [
+                    "Storing canned goods in the refrigerator",
+                    "Using proper canning methods and avoiding dented cans",
+                    "Heating canned foods to 100°F before consumption",
+                    "Adding preservatives to all canned goods"
+                ],
+                correct: 1
+            },
+            {
+                q: "Which of the following regarding rose spots is correct?",
+                options: [
+                    "They appear on the extremities in Typhoid Fever",
+                    "They appear on the trunk in Typhoid Fever",
+                    "They are caused by Salmonella Typhimurium",
+                    "They occur in Salmonellosis but not Typhoid Fever"
+                ],
+                correct: 1
+            },
+            {
+                q: "What role does nitrite treatment play in preventing botulism in canned meats?",
+                options: [
+                    "It kills vegetative bacterial cells",
+                    "It neutralizes the neurotoxin",
+                    "It prevents spore germination, thus preventing toxin production",
+                    "It enhances the immune response to the toxin"
+                ],
+                correct: 2
+            },
+            {
+                q: "Which of the following is true about endotoxins?",
+                options: [
+                    "They are fever-producing",
+                    "They are found in gram-positive bacteria",
+                    "They have high toxicity with a small LD50",
+                    "They are protein-based toxins"
+                ],
+                correct: 0
+            },
+            {
+                q: "What complication can result from severe Enterohemorrhagic E. coli (EHEC) infection?",
+                options: [
+                    "Rose spots on the trunk",
+                    "Flaccid paralysis",
+                    "Hemolytic Uremic Syndrome (HUS)",
+                    "Chronic carrier state"
+                ],
+                correct: 2
+            },
+            {
+                q: "Which bacterial characteristic is correctly matched with its genus?",
+                options: [
+                    "Salmonella - obligate anaerobe",
+                    "Clostridium - endospore forming",
+                    "Staphylococcus - gram-negative",
+                    "Shigella - non-motile with flagella"
+                ],
+                correct: 1
+            },
+            {
+                q: "Which portal of entry do foodborne and waterborne pathogens use in general?",
+                options: [
+                    "Respiratory tract mucous membranes",
+                    "Broken skin",
+                    "Gastrointestinal tract mucous membranes",
+                    "Genitourinary tract"
+                ],
+                correct: 2
+            },
+            {
+                q: "What is the significance of temperature abuse in food safety?",
+                options: [
+                    "It kills most bacteria",
+                    "It allows bacteria to multiply and potentially produce toxins",
+                    "It preserves food longer",
+                    "It has no effect on bacterial growth"
+                ],
+                correct: 1
+            },
+            {
+                q: "Which statement about chronic carriers is accurate?",
+                options: [
+                    "They always show symptoms of disease",
+                    "They can shed pathogens in feces for extended periods",
+                    "They cannot transmit disease to others",
+                    "They are only associated with viral infections"
+                ],
+                correct: 1
+            },
+            {
+                q: "What is the typical incubation period for Staphylococcal food intoxication?",
+                options: [
+                    "Minutes to hours",
+                    "12-36 hours",
+                    "2-3 weeks",
+                    "Several months"
+                ],
+                correct: 0
+            }
+        ];
+
+        function FoodborneDiseasesTest() {
+            const [currentQuestion, setCurrentQuestion] = useState(0);
+            const [userAnswers, setUserAnswers] = useState(Array(questions.length).fill(null));
+            const [showResults, setShowResults] = useState(false);
+            const [selectedAnswer, setSelectedAnswer] = useState(null);
+
+            const handleAnswerClick = (answerIndex) => {
+                if (showResults) return;
+                
+                const newAnswers = [...userAnswers];
+                newAnswers[currentQuestion] = answerIndex;
+                setUserAnswers(newAnswers);
+                setSelectedAnswer(answerIndex);
+            };
+
+            const handleNext = () => {
+                if (currentQuestion < questions.length - 1) {
+                    setCurrentQuestion(currentQuestion + 1);
+                    setSelectedAnswer(userAnswers[currentQuestion + 1]);
+                }
+            };
+
+            const handlePrevious = () => {
+                if (currentQuestion > 0) {
+                    setCurrentQuestion(currentQuestion - 1);
+                    setSelectedAnswer(userAnswers[currentQuestion - 1]);
+                }
+            };
+
+            const handleSubmit = () => {
+                setShowResults(true);
+                setCurrentQuestion(0);
+            };
+
+            const calculateScore = () => {
+                let correct = 0;
+                userAnswers.forEach((answer, index) => {
+                    if (answer === questions[index].correct) {
+                        correct++;
+                    }
+                });
+                return correct;
+            };
+
+            const resetQuiz = () => {
+                setUserAnswers(Array(questions.length).fill(null));
+                setCurrentQuestion(0);
+                setShowResults(false);
+                setSelectedAnswer(null);
+            };
+
+            const getAnswerClass = (optionIndex) => {
+                if (!showResults) {
+                    if (selectedAnswer === optionIndex) {
+                        return 'bg-blue-100 border-2 border-blue-500';
+                    }
+                    return 'bg-white hover:bg-gray-50 cursor-pointer';
+                }
+                
+                const isCorrect = optionIndex === questions[currentQuestion].correct;
+                const isUserAnswer = userAnswers[currentQuestion] === optionIndex;
+                
+                if (isCorrect) {
+                    return 'bg-green-100 border-2 border-green-500';
+                }
+                if (isUserAnswer && !isCorrect) {
+                    return 'bg-red-100 border-2 border-red-500';
+                }
+                return 'bg-white';
+            };
+
+            const question = questions[currentQuestion];
+            const letters = ['A', 'B', 'C', 'D'];
+
+            return (
+                <div className="max-w-4xl mx-auto p-6 bg-gray-50 min-h-screen">
+                    <div className="bg-white rounded-lg shadow-md mb-6">
+                        <div className="bg-blue-600 text-white p-6 rounded-t-lg">
+                            <h1 className="text-2xl font-bold">Foodborne & Waterborne Diseases Practice Test</h1>
+                            <p className="text-sm mt-2">Part 1 - 40 Questions</p>
+                        </div>
+                        <div className="p-6">
+                            {!showResults ? (
+                                <div className="flex justify-between items-center">
+                                    <p className="text-gray-700">
+                                        Question {currentQuestion + 1} of {questions.length}
+                                    </p>
+                                    <p className="text-gray-700">
+                                        Answered: {userAnswers.filter(a => a !== null).length} / {questions.length}
+                                    </p>
+                                </div>
+                            ) : (
+                                <div className="text-center">
+                                    <p className="text-2xl font-bold text-green-600 mb-2">
+                                        Quiz Complete!
+                                    </p>
+                                    <p className="text-xl">
+                                        Your Score: {calculateScore()} / {questions.length} ({Math.round((calculateScore() / questions.length) * 100)}%)
+                                    </p>
+                                </div>
+                            )}
+                        </div>
+                    </div>
+
+                    <div className="bg-white rounded-lg shadow-md mb-6 p-6">
+                        <div className="mb-6">
+                            <p className="font-semibold text-lg mb-4">
+                                {currentQuestion + 1}. {question.q}
+                            </p>
+                            <div className="space-y-3">
+                                {question.options.map((option, index) => (
+                                    <div
+                                        key={index}
+                                        onClick={() => handleAnswerClick(index)}
+                                        className={`p-4 rounded-lg border-2 transition-all ${getAnswerClass(index)}`}
+                                    >
+                                        <span className="font-bold mr-2">{letters[index]})</span>
+                                        {option}
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+
+                        {showResults && (
+                            <div className={`mt-4 p-4 rounded-lg ${
+                                userAnswers[currentQuestion] === questions[currentQuestion].correct
+                                    ? 'bg-green-50 border-l-4 border-green-500'
+                                    : 'bg-red-50 border-l-4 border-red-500'
+                            }`}>
+                                <p className="font-semibold">
+                                    {userAnswers[currentQuestion] === questions[currentQuestion].correct
+                                        ? '✓ Correct!'
+                                        : '✗ Incorrect'}
+                                </p>
+                                <p className="mt-2">
+                                    Correct answer: <span className="font-bold">{letters[questions[currentQuestion].correct]}</span>
+                                </p>
+                            </div>
+                        )}
+
+                        <div className="flex justify-between mt-6">
+                            <button
+                                onClick={handlePrevious}
+                                disabled={currentQuestion === 0}
+                                className="px-6 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600 disabled:bg-gray-300 disabled:cursor-not-allowed"
+                            >
+                                Previous
+                            </button>
+
+                            {!showResults && currentQuestion === questions.length - 1 ? (
+                                <button
+                                    onClick={handleSubmit}
+                                    className="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700"
+                                >
+                                    Submit Test
+                                </button>
+                            ) : showResults ? (
+                                <button
+                                    onClick={resetQuiz}
+                                    className="px-6 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700"
+                                >
+                                    Retake Test
+                                </button>
+                            ) : (
+                                <button
+                                    onClick={handleNext}
+                                    disabled={currentQuestion === questions.length - 1}
+                                    className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:bg-blue-300 disabled:cursor-not-allowed"
+                                >
+                                    Next
+                                </button>
+                            )}
+                        </div>
+
+                        {!showResults && (
+                            <div className="mt-4 flex flex-wrap gap-2">
+                                {questions.map((_, index) => (
+                                    <button
+                                        key={index}
+                                        onClick={() => {
+                                            setCurrentQuestion(index);
+                                            setSelectedAnswer(userAnswers[index]);
+                                        }}
+                                        className={`w-10 h-10 rounded-lg font-semibold ${
+                                            currentQuestion === index
+                                                ? 'bg-blue-600 text-white'
+                                                : userAnswers[index] !== null
+                                                ? 'bg-green-200 text-green-800'
+                                                : 'bg-gray-200 text-gray-600'
+                                        }`}
+                                    >
+                                        {index + 1}
+                                    </button>
+                                ))}
+                            </div>
+                        )}
+                    </div>
+
+                    {showResults && (
+                        <div className="bg-blue-50 rounded-lg shadow-md p-6">
+                            <h3 className="font-bold text-lg mb-2">Performance Summary</h3>
+                            <div className="grid grid-cols-2 gap-4">
+                                <div>
+                                    <p className="text-gray-700">Correct: <span className="font-bold text-green-600">{calculateScore()}</span></p>
+                                    <p className="text-gray-700">Incorrect: <span className="font-bold text-red-600">{questions.length - calculateScore()}</span></p>
+                                </div>
+                                <div>
+                                    <p className="text-gray-700">Percentage: <span className="font-bold">{Math.round((calculateScore() / questions.length) * 100)}%</span></p>
+                                    <p className="text-gray-700">Grade: <span className="font-bold">
+                                        {calculateScore() / questions.length >= 0.9 ? 'A' :
+                                         calculateScore() / questions.length >= 0.8 ? 'B' :
+                                         calculateScore() / questions.length >= 0.7 ? 'C' :
+                                         calculateScore() / questions.length >= 0.6 ? 'D' : 'F'}
+                                    </span></p>
+                                </div>
+                            </div>
+                            <p className="text-sm text-gray-600 mt-4">
+                                Review your answers by navigating through the questions above.
+                            </p>
+                        </div>
+                    )}
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<FoodborneDiseasesTest />);
+    </script>
+</body>
+</html>
